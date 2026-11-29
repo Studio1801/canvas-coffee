@@ -207,6 +207,33 @@ html:not(.vt) .view.on{animation:viewIn .7s var(--ease) backwards}
 .sentence{font-size:clamp(28px,3.3vw,46px);line-height:1.22;letter-spacing:-0.02em}
 .sentence select{max-width:100%;font:inherit;letter-spacing:inherit;border:0;border-bottom:1px solid currentColor;background:transparent;border-radius:0;appearance:none;-webkit-appearance:none;padding:0 4px;cursor:pointer;color:#9fb0ff}
 .sentence select option{color:var(--ink)}
+.pick{position:relative;display:inline}
+.pick select{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick-b{font:inherit;letter-spacing:inherit;color:#9fb0ff;text-align:left;padding:0 2px;background:linear-gradient(currentColor,currentColor) left 100%/100% 1px no-repeat;transition:color .3s var(--ease),background-size .5s var(--ease),opacity .3s}
+.pick-b svg{width:.42em;height:.42em;margin-left:.16em;vertical-align:.12em;transition:transform .5s var(--ease)}
+.pick-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pick-b[aria-expanded="true"],.pick-b:hover{color:#c3ceff}
+.pick-b:disabled{cursor:default;opacity:.55;background-size:0 1px}
+.pick-b .tx{display:inline-block}
+.pick-b .tx.swap{animation:rise .5s var(--ease) backwards}
+.pick-m{position:absolute;left:0;top:calc(100% + 10px);z-index:20;width:max-content;min-width:230px;max-width:min(380px,calc(100vw - 36px));background:var(--gesso);color:var(--ink);border-radius:14px;padding:6px;font-size:15px;line-height:1.3;letter-spacing:-0.005em;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px -12px rgba(0,0,0,.55);transform-origin:top left;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transition:opacity .22s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.pick-m.up{top:auto;bottom:calc(100% + 10px);transform-origin:bottom left}
+.pick-m.end{left:auto;right:0;transform-origin:top right}
+.pick.open .pick-m{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .45s var(--ease)}
+.pick-o{display:flex;width:100%;align-items:baseline;gap:14px;text-align:left;padding:11px 12px;border-radius:9px;transition:background-color .2s var(--ease),transform .3s var(--ease)}
+.pick-o .l{flex:1}
+.pick-o .m{font-size:13px;opacity:.55;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pick-o .ck{width:14px;flex:0 0 14px;color:var(--cobalt);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease)}
+.pick-o[aria-selected="true"] .ck{opacity:1;transform:none}
+.pick-o[aria-selected="true"] .l{color:var(--cobalt)}
+.pick-o:hover,.pick-o:focus-visible{background:var(--linen);outline:none}
+.pick-o:active{transform:scale(.98)}
+.pick.open .pick-o{animation:rise .45s var(--ease) backwards}
+.pick.open .pick-o:nth-child(2){animation-delay:.03s}.pick.open .pick-o:nth-child(3){animation-delay:.06s}.pick.open .pick-o:nth-child(4){animation-delay:.09s}
+.btn-ack{pointer-events:none}
+.ackfx{animation:rise .45s var(--ease) backwards}
+.flash{animation:flash .6s var(--ease)}
+@keyframes flash{from{opacity:.35}}
 .receipt{border-top:1px solid rgba(242,239,232,.4);margin-top:30px}
 .receipt div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(242,239,232,.18);font-size:15px}
 .receipt .tot{font-size:26px;letter-spacing:-0.02em}
@@ -497,7 +524,8 @@ footer{padding:60px var(--pad) 40px}
   .chip,.pill.sm,.stage-b,.card .mv button,.orail .reset,.qnav .pill{min-height:44px}
   .chip{padding:12px 15px}
   .brief button{padding:2px 0}
-  .sentence select{padding:5px 4px}
+  .pick-b{padding:4px 2px}
+  .pick-o{padding:13px 12px}
 }
 
 /* ============== MOTION + FEEDBACK ============== */
@@ -506,7 +534,8 @@ footer{padding:60px var(--pad) 40px}
 .dark :focus-visible,.friday :focus-visible{outline-color:#9fb0ff}
 button,a,.pill,.chip{-webkit-tap-highlight-color:transparent}
 .pill,.chip,.stage-b,.card .mv button,.cline button,.orail .reset,.orail .back{transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),opacity .3s var(--ease),transform .5s var(--ease)}
-.pill:active:not(:disabled),.chip:active,.stage-b:active,.card .mv button:active:not(:disabled),.brief button:active,.hang:active{transform:scale(.96);transition-duration:.12s}
+.qa button:active,.ix a:active,.overlay > a:active,.orail button:active,#caseItems li:active,.cline button:active{opacity:.6;transition:opacity .1s}
+.pill:active:not(:disabled),.pick-b:active:not(:disabled),.chip:active,.stage-b:active,.card .mv button:active:not(:disabled),.brief button:active,.hang:active{transform:scale(.96);transition-duration:.12s}
 @media (hover:hover){
   .pill.solid:hover:not(:disabled){background:#1e39a6}
   .pill.line:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--gesso)}
@@ -524,6 +553,7 @@ button,a,.pill,.chip{-webkit-tap-highlight-color:transparent}
   .overlay > a:hover{padding-left:12px}
   .brief button{transition:opacity .3s}.brief button:hover{opacity:.75}
 }
+.qa button,.ix a,.orail button,#caseItems li{transition:opacity .35s var(--ease)}
 /* values that change in place glide instead of jumping */
 .seatbar i,.cat .bar i{transition:width .8s var(--ease)}
 .flowbar i{transition:flex-grow .8s var(--ease),background-color .4s}
@@ -1031,6 +1061,7 @@ function put(el,html){if(!el)return;const t=document.createElement('template');t
   if(!RM&&el.offsetParent)el.querySelectorAll('[data-k]').forEach(n=>pre.set(n,n.getBoundingClientRect()));
   kids(el,t.content);
   pre.forEach((r,n)=>{if(!n.isConnected||!n.animate)return;const q=n.getBoundingClientRect(),dx=r.left-q.left,dy=r.top-q.top;if(Math.abs(dx)>1||Math.abs(dy)>1)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:650,easing:EASE})})}
+function ack(t,txt){if(!t||t.classList.contains('btn-ack'))return;const w=t.style.minWidth,h=t.innerHTML;t.style.minWidth=t.offsetWidth+'px';t.classList.add('btn-ack');t.innerHTML=`<span class="ackfx">${txt} &#10003;</span>`;setTimeout(()=>{if(!t.isConnected)return;t.innerHTML=h;t.style.minWidth=w;t.classList.remove('btn-ack');restart(t.firstElementChild||t,'ackfx')},1300)}
 function restart(el,c){if(!el||RM)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 /* numbers count up when a dashboard tab opens */
 function countUp(root){if(RM)return;root.querySelectorAll('.kpis .v,.cat .lb2,.mini .lbv').forEach(e=>{const tn=e.firstChild;if(!tn||tn.nodeType!==3)return;
@@ -1112,13 +1143,45 @@ function checkout(){const nm=($('#coName').value||'').trim(),ml=($('#coMail').va
   S.cart=[];S.mineOrder=n;save();renderAll();toast('Order No. '+n+' placed')}
 
 /* =============== SUBSCRIBE =============== */
-function fitSel(){$$('.sentence select').forEach(sl=>{if(!sl.offsetParent)return;const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:pre';m.className='sentence';m.textContent=sl.selectedOptions[0].text;document.body.appendChild(m);sl.style.width=(m.offsetWidth+16)+'px';m.remove()})}
+/* compact custom dropdowns for the subscription sentence; the hidden selects stay the source of truth */
+const CHEV='<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CK='<svg class="ck" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pickMeta(sl,v){const P=PLANS[$('#sPlan').value];
+  if(sl.id==='sPlan'){const Q=PLANS[v];return Q.size+', $'+Q.p+(Q.every?', 4 wks':'')}
+  if(sl.id==='sDir'){const c=cof(DIRS[v].coffee);return c?c.name:''}
+  if(sl.id==='sEvery')return Math.round(52/+v)+' a year';
+  if(sl.id==='sHow')return v==='Shipping'?'+$'+P.ship:'Free';return ''}
+function initPick(){$$('.sentence select').forEach(sl=>{if(sl.closest('.pick'))return;const w=document.createElement('span');w.className='pick';sl.before(w);w.append(sl);sl.tabIndex=-1;sl.setAttribute('aria-hidden','true');
+  const b=document.createElement('button');b.type='button';b.className='pick-b';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.innerHTML='<span class="tx"></span>'+CHEV;
+  const m=document.createElement('div');m.className='pick-m';m.setAttribute('role','listbox');m.setAttribute('aria-label',sl.getAttribute('aria-label')||'');w.append(b,m);w._sl=sl;w._b=b;w._m=m;w._v=sl.value});syncPick(true)}
+function syncPick(first){$$('.pick').forEach(w=>{const sl=w._sl,tx=w._b.querySelector('.tx'),t=sl.selectedOptions[0].text;if(tx.textContent!==t){tx.textContent=t;if(!first)restart(tx,'swap')}
+  w._b.disabled=sl.disabled;w._b.setAttribute('aria-label',(sl.getAttribute('aria-label')||'')+': '+t)})}
+let pickOpen=null;
+function openPick(w){if(pickOpen&&pickOpen!==w)closePick();const sl=w._sl,m=w._m;
+  m.innerHTML=[...sl.options].map(o=>`<button type="button" class="pick-o" role="option" data-pv="${esc(o.value)}" aria-selected="${o.value===sl.value}">${CK}<span class="l">${esc(o.text)}</span><span class="m">${esc(pickMeta(sl,o.value))}</span></button>`).join('');
+  m.classList.remove('up','end');w.classList.add('open');w._b.setAttribute('aria-expanded','true');pickOpen=w;
+  const r=m.getBoundingClientRect();if(r.right>innerWidth-12)m.classList.add('end');if(r.bottom>innerHeight-12&&w._b.getBoundingClientRect().top>r.height+24)m.classList.add('up');
+  (m.querySelector('[aria-selected="true"]')||m.firstChild).focus({preventScroll:true})}
+function closePick(focus){const w=pickOpen;if(!w)return;w.classList.remove('open');w._b.setAttribute('aria-expanded','false');pickOpen=null;if(focus)w._b.focus({preventScroll:true})}
+function choosePick(w,v){const sl=w._sl;closePick(true);if(sl.value===v)return;sl.value=v;sl.dispatchEvent(new Event('change',{bubbles:true}))}
+document.addEventListener('click',e=>{const b=e.target.closest('.pick-b');if(b){const w=b.closest('.pick');pickOpen===w?closePick(true):openPick(w);return}
+  const o=e.target.closest('.pick-o');if(o){choosePick(o.closest('.pick'),o.dataset.pv);return}
+  if(pickOpen&&!e.target.closest('.pick'))closePick()},true);
+document.addEventListener('keydown',e=>{if(!pickOpen){const b=e.target.closest&&e.target.closest('.pick-b');if(b&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();openPick(b.closest('.pick'))}return}
+  const os=[...pickOpen._m.querySelectorAll('.pick-o')],i=os.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closePick(true)}
+  else if(e.key==='ArrowDown'){e.preventDefault();os[Math.min(os.length-1,i+1)].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,i-1)].focus()}
+  else if(e.key==='Home'){e.preventDefault();os[0].focus()}else if(e.key==='End'){e.preventDefault();os[os.length-1].focus()}
+  else if(e.key==='Tab')closePick()},true);
+addEventListener('scroll',()=>{if(pickOpen&&!pickOpen._m.contains(document.activeElement))closePick()},{passive:true});
+function fitSel(){syncPick()}
 function subState(){const k=$('#sPlan').value,P=PLANS[k];if(P.every){$('#sEvery').value='4';$('#sEvery').disabled=true}else $('#sEvery').disabled=false;
   $('#sDirWrap').style.display=P.dir?'':'none';const every=+$('#sEvery').value,how=$('#sHow').value,dir=$('#sDir').value;return{k,P,every,how,dir}}
-function sub(){const {k,P,every,how,dir}=subState();$('#crop').textContent='Every '+({2:'two',4:'four',6:'six'}[every])+' weeks';
-  const c=P.dir?cof(DIRS[dir].coffee):cof('straw');$('#sImg').src=c.img;$('#sImg').alt="Genavieve's painting for "+c.name;
+let subSig='';function sub(){const {k,P,every,how,dir}=subState();const sig=[k,every,how,dir].join('|'),chg=subSig&&sig!==subSig;subSig=sig;const cropT='Every '+({2:'two',4:'four',6:'six'}[every])+' weeks';if($('#crop').textContent!==cropT){$('#crop').textContent=cropT;if(chg)restart($('#crop'),'ackfx')}
+  const c=P.dir?cof(DIRS[dir].coffee):cof('straw');const si=$('#sImg');if(si.getAttribute('src')!==c.img){if(chg&&!RM&&si.animate){si.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});const nx=new Image();nx.onload=nx.onerror=()=>{si.src=c.img;si.getAnimations().forEach(a=>a.cancel());si.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:600,easing:EASE})};nx.src=c.img}else si.src=c.img}$('#sImg').alt="Genavieve's painting for "+c.name;
   $('#sWhat').textContent=P.what+(P.dir?' This month: '+c.name+', '+c.notes.toLowerCase()+'.':'');
-  const ship=how==='Shipping'?P.ship:0;$('#receipt').innerHTML=`<div><span>${P.name}, ${P.size}</span><span>${money(P.p)}</span></div><div><span>${how}</span><span>${ship?money(ship):'Free'}</span></div><div><span>First bag with NEXT100</span><span>${money(P.p/2+ship)}</span></div><div class="tot"><span>Then every ${every} weeks</span><span>${money(P.p+ship)}</span></div>`;
+  const ship=how==='Shipping'?P.ship:0;$('#receipt').innerHTML=`<div><span>${P.name}, ${P.size}</span><span>${money(P.p)}</span></div><div><span>${how}</span><span>${ship?money(ship):'Free'}</span></div><div><span>First bag with NEXT100</span><span>${money(P.p/2+ship)}</span></div><div class="tot"><span>Then every ${every} weeks</span><span>${money(P.p+ship)}</span></div>`;if(chg){restart($('#receipt'),'flash');restart($('#sWhat'),'flash')}
   $('#halfLeft').textContent=S.half;$('#halfBar').style.width=S.half+'%';fitSel()}
 function cups(){const c=+$('#cupR').value;$('#cups').textContent=c;$('#cupsLbl').textContent=c===1?'cup a day':'cups a day';const two=c*14;let rec;
   if(two<=17)rec=['regular',2,'The Regular, every 2 weeks: one 12 oz bag.'];else if(two<=45)rec=['household',2,'The Household, every 2 weeks: one 2 lb bag.'];else rec=['bulk',4,'The Household 5 lb, every 4 weeks.'];
@@ -1230,10 +1293,10 @@ let io=null;function observe(){if(!('IntersectionObserver' in window)){$$('.rv')
 document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-close],#seeOps');if(!t)return;const d=t.dataset;
   if(t.id==='bagBtn'){openBag(true)}else if(t.id==='bagX'||d.close!==undefined){openBag(false)}
   else if(t.id==='idxBtn'){const o=$('#overlay').classList.toggle('on');t.setAttribute('aria-expanded',o)}
-  else if(d.bag){const c=cof(d.bag);if(S.off[c.id]){toast(c.name+' is roasting, back soon');return}addBag({key:'bag:'+c.id,kind:'bag',cid:c.id,name:c.name+' 12 oz',opt:'Whole bean',price:priceOf(c)});$('#lb').classList.remove('on')}
+  else if(d.bag){const c=cof(d.bag);if(S.off[c.id]){toast(c.name+' is roasting, back soon');return}addBag({key:'bag:'+c.id,kind:'bag',cid:c.id,name:c.name+' 12 oz',opt:'Whole bean',price:priceOf(c)});if(t.closest('#lb'))$('#lb').classList.remove('on');else ack(t,'Added')}
   else if(d.xo){const [id,v]=d.xo.split('|');xopt[id]=v;extras()}
-  else if(d.x){const x=EXTRAS.find(z=>z.id===d.x),o=xopt[x.id];addBag({key:'x:'+x.id+o,kind:'x',name:x.n,opt:x.id==='gift'?'':o,price:x.id==='gift'?+o.slice(1):x.p})}
-  else if(d.add==='pc'){addBag({key:'club',kind:'club',name:'Print Club',opt:'$7 a month, a new 5x7 print',price:7})}
+  else if(d.x){const x=EXTRAS.find(z=>z.id===d.x),o=xopt[x.id];addBag({key:'x:'+x.id+o,kind:'x',name:x.n,opt:x.id==='gift'?'':o,price:x.id==='gift'?+o.slice(1):x.p});ack(t,'Added')}
+  else if(d.add==='pc'){addBag({key:'club',kind:'club',name:'Print Club',opt:'$7 a month, a new 5x7 print',price:7});ack(t,'Added')}
   else if(d.rm!==undefined){S.cart.splice(+d.rm,1);save();bag()}
   else if(d.method){method=d.method;bag()}
   else if(t.id==='checkout')checkout();
@@ -1245,12 +1308,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-cl
   else if(d.art){openArt(d.art)}else if(t.id==='lbX'){$('#lb').classList.remove('on')}
   else if(d.sess){openSess=openSess===d.sess?null:d.sess;sessions()}
   else if(d.seat){const [sid,q]=d.seat.split('|');const s=S.sessions.find(x=>x.id===sid);addBag({key:'seat:'+sid,kind:'seat',sid,name:s.t,opt:`${s.date}, ${s.time}, ${q} ${q>1?'seats':'seat'}`,price:s.p*q});const c=S.cart.find(x=>x.key==='seat:'+sid);c.q=1;c.price=s.p*q;c.seatsQ=+q;save();bag();openSess=null;sessions()}
-  else if(t.id==='artGo'){const v=readForm('#artForm');if(!v)return;S.artists.unshift({name:v.name,medium:v.medium,link:v.link||v.mail,status:'Received',isNew:true});save();$('#artForm').reset();toast('Submission sent to Genavieve')}
-  else if(t.id==='pwGo'){const v=readForm('#pwForm');if(!v)return;S.privateReq.unshift({name:v.name,size:v.size,date:v.date,about:v.about,status:'New'});save();$('#pwForm').reset();toast('Request sent. We will reply by email.')}
-  else if(t.id==='frGo'){const v=readForm('#frForm');if(!v)return;lead('Fundraising',v.name,`${v.size} participants${v.date?', from '+v.date:''}`,'Send fundraiser link');$('#frForm').reset();toast('Thanks. Your fundraiser setup link is on its way.')}
-  else if(t.id==='wsGo'){const v=readForm('#wsForm');if(!v)return;lead('Wholesale',v.name,`${v.kind}, ~${v.size} lb a week`,'Reply within 2 business days');$('#wsForm').reset();toast('Request sent. We reply within two business days.')}
-  else if(t.id==='ctGo'){const v=readForm('#ctForm');if(!v)return;lead('Catering',v.name,`${v.size} guests, ${v.date}, ${v.kind.toLowerCase()}`,'Send a quote');$('#ctForm').reset();toast('Thanks. We will send a quote by email.')}
-  else if(t.id==='newsGo'){const f=$('#newsForm');if(!f.reportValidity())return;S.news.unshift($('#newsMail').value);save();f.reset();toast('Thank you. See you in your inbox once a month.')}
+  else if(t.id==='artGo'){const v=readForm('#artForm');if(!v)return;S.artists.unshift({name:v.name,medium:v.medium,link:v.link||v.mail,status:'Received',isNew:true});save();$('#artForm').reset();ack(t,'Sent');toast('Submission sent to Genavieve')}
+  else if(t.id==='pwGo'){const v=readForm('#pwForm');if(!v)return;S.privateReq.unshift({name:v.name,size:v.size,date:v.date,about:v.about,status:'New'});save();$('#pwForm').reset();ack(t,'Sent');toast('Request sent. We will reply by email.')}
+  else if(t.id==='frGo'){const v=readForm('#frForm');if(!v)return;lead('Fundraising',v.name,`${v.size} participants${v.date?', from '+v.date:''}`,'Send fundraiser link');$('#frForm').reset();ack(t,'Sent');toast('Thanks. Your fundraiser setup link is on its way.')}
+  else if(t.id==='wsGo'){const v=readForm('#wsForm');if(!v)return;lead('Wholesale',v.name,`${v.kind}, ~${v.size} lb a week`,'Reply within 2 business days');$('#wsForm').reset();ack(t,'Sent');toast('Request sent. We reply within two business days.')}
+  else if(t.id==='ctGo'){const v=readForm('#ctForm');if(!v)return;lead('Catering',v.name,`${v.size} guests, ${v.date}, ${v.kind.toLowerCase()}`,'Send a quote');$('#ctForm').reset();ack(t,'Sent');toast('Thanks. We will send a quote by email.')}
+  else if(t.id==='newsGo'){const f=$('#newsForm');if(!f.reportValidity())return;S.news.unshift($('#newsMail').value);save();f.reset();ack(t,'Subscribed');toast('Thank you. See you in your inbox once a month.')}
   else if(t.id==='qNext')quote(1);else if(t.id==='qPrev')quote(-1);
   else if(d.qa!==undefined){const li=t.closest('li'),o=li.classList.toggle('open');t.setAttribute('aria-expanded',o)}
   else if(d.o){goTab(d.o)}
@@ -1266,9 +1329,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a[data-cl
   else if(d.fri){S.friday=d.fri;save();renderAll();oBody()}
   else if(d.off){S.off[d.off]=!S.off[d.off];save();oBody();wall()}
   else if(d.moff){S.menuOff[d.moff]=!S.menuOff[d.moff];save();oBody();pig();menucols()}
-  else if(t.id==='copyRoast'){const txt=roastQueue().map(b=>`${cof(b.id).name}: ${(b.oz/16).toFixed(2)} lb roasted (${(b.oz/16/.85).toFixed(2)} lb green). ${Object.entries(b.sizes).map(([s,n])=>n+' x '+s).join(', ')}`).join('\n');navigator.clipboard.writeText(txt).then(()=>toast('Roast list copied'),()=>toast('Copy not allowed here'))}
+  else if(t.id==='copyRoast'){const txt=roastQueue().map(b=>`${cof(b.id).name}: ${(b.oz/16).toFixed(2)} lb roasted (${(b.oz/16/.85).toFixed(2)} lb green). ${Object.entries(b.sizes).map(([s,n])=>n+' x '+s).join(', ')}`).join('\n');navigator.clipboard.writeText(txt).then(()=>{ack(t,'Copied');toast('Roast list copied')},()=>toast('Copy not allowed here'))}
   else if(d.pm){pmT=d.pm;oBody()}
-  else if(t.id==='copyCap'){navigator.clipboard.writeText($('#pmCap').value).then(()=>toast('Caption copied'),()=>toast('Copy not allowed here'))}
+  else if(t.id==='copyCap'){navigator.clipboard.writeText($('#pmCap').value).then(()=>{ack(t,'Copied');toast('Caption copied')},()=>toast('Copy not allowed here'))}
 });
 $('#scrim').addEventListener('click',()=>openBag(false));
 document.addEventListener('change',e=>{if(['sPlan','sDir','sEvery','sHow'].includes(e.target.id))sub()});
@@ -1279,7 +1342,7 @@ $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefa
 addEventListener('hashchange',route);
 
 /* =============== BOOT =============== */
-gwall();hangs();faq();quote(0);cups();
+gwall();hangs();faq();quote(0);cups();initPick();
 $('#rail').innerHTML=COFFEES.map(()=>`<div class="piece"><div class="frame sk"></div><div class="label"><div class="sk skl" style="width:40%"></div><div class="sk" style="height:24px;width:75%;margin-top:10px"></div></div></div>`).join('');
 if(document.startViewTransition&&!RM)document.documentElement.classList.add('vt');
 renderAll();route();booted=true;setInterval(statusRender,60000);setTimeout(()=>{homeReady=true;wall()},600);
